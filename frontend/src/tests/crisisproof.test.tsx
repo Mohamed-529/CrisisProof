@@ -2,9 +2,13 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { StatusBadge, formatIST, formatISTDateTime } from '../components/StatusBadge';
 import { GeoMapCanvas } from '../components/GeoMapCanvas';
+import { CitizenReceiptView } from '../components/CitizenReceiptView';
+import { GuidedTour } from '../components/GuidedTour';
+import { HomePage } from '../pages/HomePage';
 import { EvidenceGraphPage } from '../pages/EvidenceGraphPage';
 import { LiveMapPage } from '../pages/LiveMapPage';
 import { CitizenPortalPage } from '../pages/CitizenPortalPage';
+import { isMeaninglessGibberish } from '../data/citizenTranslations';
 import type { ClaimRecord, IncidentDetailResponse, ReportRecord } from '../types';
 
 const SAMPLE_REPORTS: ReportRecord[] = [
@@ -290,5 +294,54 @@ describe('CitizenPortalPage multilingual accessibility and honest receipt guardr
     );
     expect(screen.getAllByText(/Pending Verification/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText('RPT-01').length).toBeGreaterThan(0);
+  });
+});
+
+describe('HomePage, GuidedTour, CitizenReceiptView & Gibberish Guard', () => {
+  it('renders HomePage immediately even while detail is null and switches language', () => {
+    const onNav = vi.fn();
+    render(<HomePage detail={null} onNavigate={onNav} onStartTour={vi.fn()} />);
+    expect(screen.getByText(/Chaos floods the control room/i)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'தமிழ்' }));
+    expect(screen.getByText(/அவசர அறிக்கை சமர்ப்பி/)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: /Open Operator EOC|கட்டுப்பாட்டு மையம் திற/ }));
+    expect(onNav).toHaveBeenCalledWith('overview');
+  });
+
+  it('navigates GuidedTour steps and closes on Escape key', () => {
+    const onClose = vi.fn();
+    const onNav = vi.fn();
+    render(<GuidedTour open={true} onClose={onClose} onNavigate={onNav} />);
+    expect(screen.getByText('Report an Emergency')).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: /Next Step/i }));
+    expect(screen.getByText('Share What You See')).toBeTruthy();
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(onClose).toHaveBeenCalled();
+  });
+
+  it('renders CitizenReceiptView with honest pending status and graph hash', () => {
+    render(
+      <CitizenReceiptView
+        confirmedReport={SAMPLE_REPORTS[0]}
+        claims={SAMPLE_CLAIMS}
+        graphHash="abcdef1234567890"
+        onAddFollowUp={vi.fn()}
+        onOpenOperatorWorkspace={vi.fn()}
+      />
+    );
+    expect(screen.getByText(/Received · Pending Verification/i)).toBeTruthy();
+    expect(screen.getByText('abcdef1234567890')).toBeTruthy();
+  });
+
+  it('blocks gibberish while allowing English, Tamil, and Hindi reports', () => {
+    expect(isMeaninglessGibberish('hjewnuwebfyhwb')).toBe(true);
+    expect(isMeaninglessGibberish('aaaaaaa')).toBe(true);
+    expect(isMeaninglessGibberish('Water is knee-deep near Railway Road')).toBe(false);
+    expect(isMeaninglessGibberish('தண்ணி அதிகமாக உள்ளது')).toBe(false);
+    expect(isMeaninglessGibberish('रेलवे रोड पर पानी भरा है')).toBe(false);
   });
 });
