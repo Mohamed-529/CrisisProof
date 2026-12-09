@@ -305,6 +305,7 @@ export function DecisionReviewPage({
 
             <button
               type="submit"
+              data-tour="approve-decision-btn"
               disabled={busy}
               className="w-full inline-flex items-center justify-center gap-sm px-base py-md bg-primary text-on-primary border border-primary rounded-sm hover:bg-primary-hover disabled:opacity-50 font-label text-label-lg font-semibold"
             >

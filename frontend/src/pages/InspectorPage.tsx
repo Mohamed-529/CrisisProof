@@ -248,6 +248,7 @@ export function InspectorPage({ detail, initialReportId = null }: InspectorPageP
 
       {/* Right Column: Static Non-LLM Deterministic Verification Checks */}
       <aside
+        data-tour="inspector-checks"
         aria-label="Deterministic verification checks"
         className="w-full lg:w-80 shrink-0 bg-surface border border-ink/15 rounded-md p-base flex flex-col gap-md"
       >

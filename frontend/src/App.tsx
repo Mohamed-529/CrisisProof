@@ -330,6 +330,17 @@ export default function App() {
                 </span>
                 <span>Citizen Portal</span>
               </button>
+
+              <button
+                type="button"
+                onClick={() => setTourOpen(true)}
+                className="inline-flex items-center gap-sm px-md py-sm rounded-sm text-surface-ice hover:bg-navy-hover hover:text-on-navy font-label text-label-md whitespace-nowrap text-left"
+              >
+                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                  help
+                </span>
+                <span>How to Use</span>
+              </button>
             </nav>
           </div>
 
@@ -375,16 +386,6 @@ export default function App() {
             </div>
 
             <div className="flex flex-wrap items-center gap-sm">
-              <button
-                type="button"
-                onClick={() => setTourOpen(true)}
-                className="inline-flex items-center gap-xs px-md py-xs bg-canvas text-ink border border-ink/20 hover:border-navy rounded-sm font-label text-label-md font-medium"
-              >
-                <span className="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">
-                  help
-                </span>
-                <span>How to Use</span>
-              </button>
               {detail && (
                 <span className="hidden sm:inline font-mono text-mono-xs text-muted tabular-nums">
                   {detail.reports.length} REPORTS · {detail.claims.length} CLAIMS ·{' '}

@@ -215,7 +215,10 @@ export function EvidenceGraphPage({
 
       {/* Interactive 2.5D Layered NetworkX Graph (9 cols) + Right Provenance Inspector (3 cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <div className="lg:col-span-9 bg-surface border-2 border-navy rounded-md overflow-hidden">
+        <div
+          data-tour="evidence-graph-canvas"
+          className="lg:col-span-9 bg-surface border-2 border-navy rounded-md overflow-hidden"
+        >
           <div className="graph-dot-grid relative overflow-x-auto">
             <div
               style={{

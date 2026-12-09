@@ -804,18 +804,6 @@ export function CitizenPortalPage({
               })}
             </nav>
 
-            {onStartTour && (
-              <button
-                type="button"
-                onClick={onStartTour}
-                className="inline-flex items-center gap-xs px-md py-xs bg-surface text-ink hover:bg-canvas border border-ink/15 rounded-sm font-label text-label-md font-medium"
-              >
-                <span className="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">
-                  help
-                </span>
-                <span>How to Use</span>
-              </button>
-            )}
             <button
               type="button"
               onClick={onOpenOperatorWorkspace}
@@ -877,7 +865,7 @@ export function CitizenPortalPage({
           className="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start"
         >
           {/* LEFT COLUMN (7 cols): ALL 3 Multimodal Input Cards Stacked Vertically */}
-          <div className="lg:col-span-7 flex flex-col gap-base">
+          <div data-tour="citizen-inputs" className="lg:col-span-7 flex flex-col gap-base">
             {/* Panel 1: Voice Note */}
             <article className="bg-surface-ice border border-ink/15 rounded-md p-base flex flex-col gap-md">
 
@@ -1233,6 +1221,7 @@ export function CitizenPortalPage({
               <div className="flex flex-col gap-sm">
                 <button
                   type="button"
+                  data-tour="attach-gps-btn"
                   onClick={handleCaptureGps}
                   className="w-full inline-flex items-center justify-center gap-sm px-base py-md bg-navy text-on-navy border border-navy rounded-sm hover:bg-navy-hover transition-colors duration-100"
                 >
@@ -1289,6 +1278,7 @@ export function CitizenPortalPage({
               <footer className="pt-md border-t border-ink/15 flex flex-col gap-sm">
                 <button
                   type="submit"
+                  data-tour="submit-report-btn"
                   disabled={submitting}
                   className="w-full inline-flex items-center justify-center gap-sm px-base py-md bg-primary text-on-primary border border-primary rounded-sm hover:bg-primary-hover disabled:opacity-50 transition-colors duration-100"
                 >
@@ -1308,6 +1298,18 @@ export function CitizenPortalPage({
           </aside>
         </form>
       </main>
+      {onStartTour && (
+        <button
+          type="button"
+          onClick={onStartTour}
+          className="fixed bottom-4 left-4 z-40 inline-flex items-center gap-xs px-md py-sm bg-navy text-on-navy hover:bg-navy-hover border border-surface-ice/30 rounded-full shadow-lg font-label text-label-md font-medium"
+        >
+          <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+            help
+          </span>
+          <span>How to Use</span>
+        </button>
+      )}
     </div>
   );
 }

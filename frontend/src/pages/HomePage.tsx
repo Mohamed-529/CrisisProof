@@ -235,6 +235,7 @@ export function HomePage({ detail, onNavigate, onStartTour }: HomePageProps) {
             )}
             <button
               type="button"
+              data-tour="report-incident-btn"
               onClick={() => onNavigate('citizen-report')}
               className="inline-flex items-center gap-xs px-base py-sm bg-navy text-on-navy hover:bg-navy-hover rounded-sm font-label text-label-md font-semibold transition-colors"
             >
