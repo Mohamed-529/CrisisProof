@@ -85,6 +85,13 @@
     font-feature-settings: "tnum" 1;
   }
 
+  button:not(:disabled),
+  a,
+  [role="button"],
+  select {
+    cursor: pointer;
+  }
+
   button:focus-visible,
   a:focus-visible,
   input:focus-visible,
