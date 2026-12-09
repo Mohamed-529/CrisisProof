@@ -318,7 +318,7 @@ export function CitizenPortalPage({
       <header className="bg-navy text-on-navy border-b border-ink/15">
         <div className="max-w-7xl mx-auto px-base lg:px-lg py-md flex flex-wrap items-center justify-between gap-md">
           <div className="flex items-center gap-md">
-            <div className="w-9 h-9 rounded-sm bg-surface flex items-center justify-center overflow-hidden p-0.5">
+            <div className="w-10 h-10 rounded-sm bg-surface flex items-center justify-center overflow-hidden">
               <img
                 src="/images/crisisproof-logo.png"
                 alt="CrisisProof owl emblem"

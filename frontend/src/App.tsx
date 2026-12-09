@@ -241,7 +241,7 @@ export default function App() {
               className="flex items-center gap-sm pb-md border-b border-surface-ice/20 text-left hover:opacity-90 transition-opacity"
               aria-label="Return to CrisisProof Home"
             >
-              <div className="w-9 h-9 rounded-sm bg-surface flex items-center justify-center shrink-0 overflow-hidden p-0.5">
+              <div className="w-10 h-10 rounded-sm bg-surface flex items-center justify-center shrink-0 overflow-hidden">
                 <img
                   src="/images/crisisproof-logo.png"
                   alt="CrisisProof owl emblem"

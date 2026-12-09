@@ -165,7 +165,7 @@ export function HomePage({ detail, onNavigate, onStartTour }: HomePageProps) {
       <header className="bg-surface border-b border-ink/15">
         <div className="max-w-7xl mx-auto px-base lg:px-lg py-md flex flex-wrap items-center justify-between gap-md">
           <div className="flex items-center gap-sm">
-            <div className="w-10 h-10 rounded-sm bg-surface border border-ink/15 flex items-center justify-center shrink-0 overflow-hidden p-0.5">
+            <div className="w-[46px] h-[46px] flex items-center justify-center shrink-0 overflow-hidden">
               <img
                 src="/images/crisisproof-logo.png"
                 alt="CrisisProof owl emblem"
