@@ -25,10 +25,12 @@ export function CitizenReceiptView({
       <header className="bg-navy text-on-navy border-b border-ink/15">
         <div className="max-w-5xl mx-auto px-base lg:px-lg py-md flex flex-wrap items-center justify-between gap-md">
           <div className="flex items-center gap-md">
-            <div className="w-8 h-8 rounded-sm bg-surface text-navy flex items-center justify-center">
-              <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                verified_user
-              </span>
+            <div className="w-9 h-9 rounded-sm bg-surface flex items-center justify-center overflow-hidden p-0.5">
+              <img
+                src="/images/crisisproof-logo.png"
+                alt="CrisisProof owl emblem"
+                className="w-full h-full object-contain"
+              />
             </div>
             <div className="flex items-center gap-sm">
               <span className="font-headline text-headline-md text-on-navy tracking-tight">

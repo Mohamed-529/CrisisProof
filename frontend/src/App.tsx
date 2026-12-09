@@ -241,10 +241,12 @@ export default function App() {
               className="flex items-center gap-sm pb-md border-b border-surface-ice/20 text-left hover:opacity-90 transition-opacity"
               aria-label="Return to CrisisProof Home"
             >
-              <div className="w-8 h-8 rounded-sm bg-surface text-navy flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                  verified_user
-                </span>
+              <div className="w-9 h-9 rounded-sm bg-surface flex items-center justify-center shrink-0 overflow-hidden p-0.5">
+                <img
+                  src="/images/crisisproof-logo.png"
+                  alt="CrisisProof owl emblem"
+                  className="w-full h-full object-contain"
+                />
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="font-headline text-headline-sm text-on-navy tracking-tight">
@@ -388,8 +390,35 @@ export default function App() {
 
           <div id="main-content" className="flex-1 flex flex-col min-w-0">
             {loading || !detail ? (
-              <div className="p-xl text-center font-mono text-mono-sm text-muted">
-                Connecting to CrisisProof backend…
+              <div
+                aria-label="Loading incident workspace"
+                className="p-base lg:p-lg flex flex-col gap-lg animate-pulse"
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-base">
+                  {[0, 1, 2, 3].map((idx) => (
+                    <div
+                      key={idx}
+                      className="h-28 rounded-md bg-surface border border-ink/10 p-base flex flex-col justify-between"
+                    >
+                      <div className="h-3 w-28 rounded-sm bg-surface-ice/80" />
+                      <div className="h-8 w-16 rounded-sm bg-surface-ice" />
+                      <div className="h-2.5 w-36 rounded-sm bg-canvas" />
+                    </div>
+                  ))}
+                </div>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+                  <div className="lg:col-span-7 h-80 rounded-md bg-surface-ice/60 border border-ink/10 p-base flex flex-col gap-md">
+                    <div className="h-5 w-48 rounded-sm bg-surface/80" />
+                    <div className="flex-1 rounded-sm bg-surface/70" />
+                  </div>
+                  <div className="lg:col-span-5 h-80 rounded-md bg-surface border border-ink/10 p-base flex flex-col gap-md">
+                    <div className="h-5 w-44 rounded-sm bg-surface-ice/80" />
+                    <div className="h-4 w-full rounded-sm bg-canvas" />
+                    <div className="h-4 w-5/6 rounded-sm bg-canvas" />
+                    <div className="h-4 w-3/4 rounded-sm bg-canvas" />
+                    <div className="h-4 w-4/5 rounded-sm bg-canvas" />
+                  </div>
+                </div>
               </div>
             ) : activePage === 'overview' ? (
                 <OverviewPage
