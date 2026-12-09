@@ -17,6 +17,9 @@ import type {
   ReportRecord,
 } from './types';
 
+const HomePage = lazy(() =>
+  import('./pages/HomePage').then((m) => ({ default: m.HomePage }))
+);
 const CitizenPortalPage = lazy(() =>
   import('./pages/CitizenPortalPage').then((m) => ({ default: m.CitizenPortalPage }))
 );
@@ -53,7 +56,7 @@ const OPERATOR_NAV: Array<{ id: NavPageId; label: string; icon: string }> = [
 ];
 
 export default function App() {
-  const [activePage, setActivePage] = useState<NavPageId>('overview');
+  const [activePage, setActivePage] = useState<NavPageId>('home');
   const [incidents, setIncidents] = useState<IncidentSummary[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [detail, setDetail] = useState<IncidentDetailResponse | null>(null);
@@ -179,6 +182,29 @@ export default function App() {
     }
   };
 
+  // Editorial Landing Home Page (Full-bleed, no operator sidebar)
+  if (!loading && detail && activePage === 'home') {
+    return (
+      <MotionConfig reducedMotion="user">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-sm focus:bg-navy focus:px-md focus:py-sm focus:text-on-navy focus:font-label focus:text-label-md focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
+        <Suspense
+          fallback={
+            <div className="p-xl text-center font-mono text-mono-sm text-muted">
+              LOADING CRISISPROOF…
+            </div>
+          }
+        >
+          <HomePage detail={detail} onNavigate={setActivePage} />
+        </Suspense>
+      </MotionConfig>
+    );
+  }
+
   // Pages 01 & 02 render WITHOUT the Operator Sidebar — 1:1 Stitch Citizen Portal
   if (
     !loading &&
@@ -227,7 +253,12 @@ export default function App() {
         {/* Exact Stitch Shared Compact Deep Navy Left Navigation Rail (Pages 03-09) */}
         <aside className="w-full lg:w-56 shrink-0 bg-navy text-on-navy border-b lg:border-b-0 lg:border-r border-ink/15 flex flex-col justify-between">
           <div className="p-base flex flex-col gap-lg">
-            <div className="flex items-center gap-sm pb-md border-b border-surface-ice/20">
+            <button
+              type="button"
+              onClick={() => setActivePage('home')}
+              className="flex items-center gap-sm pb-md border-b border-surface-ice/20 text-left hover:opacity-90 transition-opacity"
+              aria-label="Return to CrisisProof Home"
+            >
               <div className="w-8 h-8 rounded-sm bg-surface text-navy flex items-center justify-center shrink-0">
                 <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
                   verified_user
@@ -241,7 +272,7 @@ export default function App() {
                   EOC COMMAND
                 </span>
               </div>
-            </div>
+            </button>
 
             <nav aria-label="Workspace navigation" className="flex lg:flex-col gap-xs overflow-x-auto">
               {OPERATOR_NAV.map((item) => {

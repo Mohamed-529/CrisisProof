@@ -6,6 +6,7 @@ import { GeoMapCanvas } from '../components/GeoMapCanvas';
 import { formatIST } from '../components/StatusBadge';
 
 export type NavPageId =
+  | 'home'
   | 'citizen-report'
   | 'citizen-confirm'
   | 'overview'
