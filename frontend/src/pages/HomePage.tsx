@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import type { IncidentDetailResponse } from '../types';
-import { StatusBadge } from '../components/StatusBadge';
 import type { NavPageId } from './OverviewPage';
 
 interface HomePageProps {
@@ -270,7 +269,7 @@ export function HomePage({ detail, onNavigate }: HomePageProps) {
               <span className="block text-primary mt-xs">{t.headlineAccent}</span>
             </h1>
 
-            <p className="font-body text-body-lg text-muted leading-relaxed max-w-xl">
+            <p className="font-body text-body-lg text-muted leading-relaxed max-w-[540px]">
               {t.description}
             </p>
 
@@ -321,80 +320,52 @@ export function HomePage({ detail, onNavigate }: HomePageProps) {
             </div>
           </motion.section>
 
-          {/* RIGHT COLUMN (6 cols): Layered Editorial Evidence Proof Showcase */}
+          {/* RIGHT COLUMN (6 cols): JalRekha-style Overlapping 2-Image Visual Proof Showcase */}
           <motion.section
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.32, delay: 0.06, ease: 'easeOut' }}
-            aria-label="Live evidence decomposition preview"
-            className="lg:col-span-6 relative flex flex-col gap-md"
+            aria-label="Visual flood evidence showcase"
+            className="lg:col-span-6 flex flex-col gap-md"
           >
-            {/* Back Layer: Incoming Raw Chaos Reports */}
-            <div className="bg-surface-ice border border-ink/15 rounded-md p-base lg:mr-10 flex flex-col gap-sm">
-              <div className="flex items-center justify-between gap-sm">
-                <span className="px-sm py-xs bg-surface text-ink border border-ink/15 rounded-sm font-mono text-mono-xs font-semibold">
-                  CHAOTIC INTAKE · {detail.reports.length} REPORTS
+            <div className="relative w-full max-w-[540px] mx-auto pt-xs pb-16 sm:pb-24">
+              {/* Back Square Photo: Aerial Corridor */}
+              <button
+                type="button"
+                onClick={() => onNavigate('map')}
+                aria-label="Open Live Situation Map"
+                className="group relative block w-[74%] aspect-square rounded-md overflow-hidden border border-ink/15 shadow-md bg-navy text-left"
+              >
+                <img
+                  src="/images/hero-flood-corridor.jpg"
+                  alt="Aerial monsoon view of Chennai railway road corridor"
+                  className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                />
+                <span className="absolute top-3 left-3 px-sm py-xs bg-surface/95 text-ink border border-ink/15 rounded-sm font-mono text-mono-xs font-semibold shadow-xs">
+                  AERIAL · {detail.incident.id}
                 </span>
-                <span className="font-mono text-mono-xs text-ink/75">
-                  {detail.incident.id}
-                </span>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-xs">
-                {detail.reports.slice(0, 3).map((r) => (
-                  <button
-                    key={r.id}
-                    type="button"
-                    onClick={() => onNavigate('inspector')}
-                    className="text-left bg-surface border border-ink/15 hover:border-navy rounded-sm p-sm flex flex-col gap-xs transition-colors"
-                  >
-                    <span className="font-mono text-mono-xs font-bold text-ink">
-                      {r.id} · {r.modality.toUpperCase()}
-                    </span>
-                    <span className="font-body text-[11px] text-muted line-clamp-2">
-                      {r.transcript || r.raw_text || r.visual_observations}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
+              </button>
 
-            {/* Front Overlapping Primary Focal Card (Full Deep Navy Border): Independent Claim States */}
-            <div className="bg-surface border-2 border-navy rounded-md p-base lg:-mt-6 lg:ml-8 shadow-md flex flex-col gap-sm">
-              <div className="flex items-center justify-between gap-sm pb-xs border-b border-ink/15">
-                <span className="px-sm py-xs bg-navy text-on-navy rounded-sm font-mono text-mono-xs font-semibold">
-                  CLAIM-LEVEL EVIDENCE GRAPH · LIVE
+              {/* Overlapping Front Square Photo (Primary Focal Box with Full Navy Border) */}
+              <button
+                type="button"
+                onClick={() => onNavigate('inspector')}
+                aria-label="Open Evidence Inspector"
+                className="group absolute right-0 bottom-0 w-[62%] aspect-square rounded-md overflow-hidden border-2 border-navy ring-4 ring-surface shadow-xl bg-navy text-left"
+              >
+                <img
+                  src="/images/hero-flood-verified.jpg"
+                  alt="Street-level monsoon floodwater photo submitted for verification"
+                  className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                />
+                <span className="absolute top-3 left-3 px-sm py-xs bg-surface/95 text-ink border border-ink/15 rounded-sm font-mono text-mono-xs font-semibold shadow-xs">
+                  RPT-02 · VISUAL PROOF
                 </span>
-                <span className="font-mono text-mono-xs text-muted">
-                  SHA {detail.graph.graph_hash.slice(0, 8)}
-                </span>
-              </div>
-
-              <div className="flex flex-col divide-y divide-ink/10">
-                {detail.claims.slice(0, 4).map((claim) => (
-                  <button
-                    key={claim.id}
-                    type="button"
-                    onClick={() => onNavigate('workspace')}
-                    className="py-sm text-left flex items-center justify-between gap-sm hover:bg-canvas/70 px-xs rounded-sm transition-colors"
-                  >
-                    <div className="min-w-0">
-                      <span className="font-mono text-mono-xs text-muted mr-xs">
-                        {claim.id}
-                      </span>
-                      <span className="font-body text-body-sm text-ink font-medium">
-                        {claim.text}
-                      </span>
-                    </div>
-                    <div className="shrink-0">
-                      <StatusBadge state={claim.evidence_state} />
-                    </div>
-                  </button>
-                ))}
-              </div>
+              </button>
             </div>
 
             {/* Bottom Editorial Proof Callout Card */}
-            <div className="bg-surface border border-ink/15 rounded-md p-md lg:ml-14 shadow-xs flex items-start gap-md">
+            <div className="bg-surface border border-ink/15 rounded-md p-md max-w-[540px] mx-auto w-full shadow-xs flex items-start gap-md">
               <div className="w-8 h-8 rounded-full bg-contradicted-bg border border-contradicted-border text-contradicted-text flex items-center justify-center shrink-0 mt-0.5">
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                   warning
