@@ -199,7 +199,7 @@ export function CitizenReceiptView({
             )}
           </div>
 
-          <div
+          <section
             className="lg:col-span-2 flex lg:flex-col items-center justify-center gap-md py-sm"
             aria-label="Claim decomposition pipeline"
           >
@@ -228,7 +228,7 @@ export function CitizenReceiptView({
             <div className="flex lg:hidden items-center gap-xs px-md py-xs bg-surface text-ink border border-navy rounded-full">
               <span className="font-mono text-mono-xs">EXTRACT → PARSE → INDEX</span>
             </div>
-          </div>
+          </section>
 
           <div className="lg:col-span-5 bg-surface-ice border border-ink/15 rounded-md p-base flex flex-col gap-base">
             <header className="flex items-center justify-between gap-sm pb-sm border-b border-ink/15">

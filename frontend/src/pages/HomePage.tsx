@@ -310,8 +310,7 @@ export function HomePage({ detail, onNavigate, onStartTour }: HomePageProps) {
             {/* Inline Multilingual Switcher Pill Bar */}
             <div className="flex flex-wrap items-center gap-sm pt-sm">
               <span className="font-body text-body-sm text-muted">{t.readIn}</span>
-              <div
-                role="group"
+              <fieldset
                 aria-label="Home page language selector"
                 className="inline-flex flex-wrap items-center p-xs bg-surface-ice/60 border border-ink/15 rounded-sm gap-xs"
               >
@@ -333,7 +332,7 @@ export function HomePage({ detail, onNavigate, onStartTour }: HomePageProps) {
                     </button>
                   );
                 })}
-              </div>
+              </fieldset>
             </div>
           </motion.section>
 
@@ -372,7 +371,7 @@ export function HomePage({ detail, onNavigate, onStartTour }: HomePageProps) {
               >
                 <img
                   src="/images/hero-flood-verified.jpg"
-                  alt="Street-level monsoon floodwater photo submitted for verification"
+                  alt="Street-level monsoon floodwater along urban roadway"
                   className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
                 />
                 <span className="absolute top-3 left-3 px-sm py-xs bg-surface/95 text-ink border border-ink/15 rounded-sm font-mono text-mono-xs font-semibold shadow-xs">

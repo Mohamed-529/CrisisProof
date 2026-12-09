@@ -337,8 +337,8 @@ async def extract_claims_multimodal(
             from google.genai import types
 
             contents.append(types.Part.from_bytes(data=media_bytes, mime_type=media_mime_type))
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.warning(f"Skipping media attachment for Gemini request: {type(exc).__name__}")
 
     last_error: Optional[Exception] = None
     attempts = max(1, settings.gemini_max_retries + 1)

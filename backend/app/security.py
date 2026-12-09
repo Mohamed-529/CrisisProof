@@ -126,8 +126,8 @@ def verify_session_token(token: str) -> AuthenticatedUser:
     try:
         actual_sig = _b64url_decode(sig_b64)
         payload = json.loads(_b64url_decode(payload_b64).decode("utf-8"))
-    except Exception:
-        raise HTTPException(status_code=401, detail="Invalid authorization token encoding")
+    except Exception as exc:
+        raise HTTPException(status_code=401, detail="Invalid authorization token encoding") from exc
 
     valid_sig = False
     for secret in _active_jwt_secrets():

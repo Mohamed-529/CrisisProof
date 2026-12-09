@@ -3,8 +3,6 @@ from __future__ import annotations
 import io
 import uuid
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
-from typing import Tuple
 
 from PIL import Image, ImageDraw
 

@@ -486,8 +486,8 @@ async def submit_report(
         storage = EvidenceStorage(db.UPLOAD_DIR)
         try:
             _, media_url = storage.save_evidence(media_filename, media_bytes, media_mime)
-        except ValueError:
-            raise HTTPException(status_code=400, detail="Invalid upload path")
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail="Invalid upload path") from exc
 
         if modality == ReportModality.PHOTO and media_bytes:
             exif_meta = extract_exif_metadata(media_bytes)

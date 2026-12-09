@@ -237,10 +237,12 @@ export function GuidedTour({ open, onClose, onNavigate }: GuidedTourProps) {
       className="fixed inset-0 z-[9990]"
     >
       {/* Lighter Backdrop — clicking outside immediately closes the guide */}
-      <div
+      <button
+        type="button"
+        aria-label="Close guide backdrop"
         onClick={onClose}
         style={{ backgroundColor: 'rgba(15, 23, 42, 0.35)' }}
-        className="fixed inset-0 transition-opacity duration-200 cursor-pointer"
+        className="fixed inset-0 w-full h-full border-0 transition-opacity duration-200 cursor-pointer"
       />
 
       {/* Crisp Glowing Spotlight Ring around Interactive Target */}

@@ -311,7 +311,7 @@ export function OverviewPage({
           </div>
 
           {metrics && (
-            <div
+            <section
               aria-label="Live verification telemetry metrics"
               className="mt-md pt-md border-t border-ink/10 grid grid-cols-2 sm:grid-cols-4 gap-sm"
             >
@@ -339,7 +339,7 @@ export function OverviewPage({
                   {metrics.avg_verification_ms} ms
                 </div>
               </div>
-            </div>
+            </section>
           )}
 
           <footer className="pt-sm border-t border-ink/15 flex items-center justify-between">

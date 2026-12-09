@@ -236,7 +236,7 @@ def build_evidence_graph_and_copilot(
 
     checks_by_claim_key: Dict[str, List[DeterministicCheck]] = defaultdict(list)
     global_checks: List[DeterministicCheck] = []
-    for raw_c, model_c in zip(deterministic_checks, all_checks):
+    for raw_c, model_c in zip(deterministic_checks, all_checks, strict=True):
         ck = raw_c.get("claim_key")
         if ck:
             checks_by_claim_key[ck].append(model_c)

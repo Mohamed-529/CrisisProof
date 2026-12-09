@@ -390,7 +390,7 @@ export default function App() {
 
           <div id="main-content" className="flex-1 flex flex-col min-w-0">
             {loading || !detail ? (
-              <div
+              <section
                 aria-label="Loading incident workspace"
                 className="p-base lg:p-lg flex flex-col gap-lg animate-pulse"
               >
@@ -419,7 +419,7 @@ export default function App() {
                     <div className="h-4 w-4/5 rounded-sm bg-canvas" />
                   </div>
                 </div>
-              </div>
+              </section>
             ) : activePage === 'overview' ? (
                 <OverviewPage
                   incidents={incidents}
