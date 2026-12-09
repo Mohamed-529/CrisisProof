@@ -56,7 +56,7 @@ def get_settings() -> Settings:
     default_data_dir = Path(__file__).resolve().parent.parent / "data"
     raw_origins = os.getenv(
         "ALLOWED_ORIGINS",
-        "http://localhost:5173,http://127.0.0.1:5173,http://127.0.0.1:8000",
+        "http://localhost:5173,http://127.0.0.1:5173,http://127.0.0.1:8000,https://crisis-proof-ashen.vercel.app,https://crisisproof-q73l.onrender.com",
     )
     origins = tuple(o.strip() for o in raw_origins.split(",") if o.strip())
 
