@@ -342,7 +342,7 @@ export function HomePage({ detail, onNavigate }: HomePageProps) {
                   className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
                 />
                 <span className="absolute top-3 left-3 px-sm py-xs bg-surface/95 text-ink border border-ink/15 rounded-sm font-mono text-mono-xs font-semibold shadow-xs">
-                  AERIAL · {detail.incident.id}
+                  Monsoon Flooding · Railway Road
                 </span>
               </button>
 
@@ -359,7 +359,7 @@ export function HomePage({ detail, onNavigate }: HomePageProps) {
                   className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
                 />
                 <span className="absolute top-3 left-3 px-sm py-xs bg-surface/95 text-ink border border-ink/15 rounded-sm font-mono text-mono-xs font-semibold shadow-xs">
-                  RPT-02 · VISUAL PROOF
+                  Waterlogged Road · Knee-Deep
                 </span>
               </button>
             </div>
