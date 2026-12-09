@@ -1,7 +1,8 @@
 # CrisisProof — Claim-Level Evidence Graph & Operator Co-Pilot
 
 > **From chaotic multimodal reports to evidence-backed emergency decisions.**
-> Built with **Google Gemini 2.5 Flash**, **NetworkX**, **FastAPI**, **React + TypeScript**, **Google Maps**, and **Google Cloud Run**.
+> **Live Production App:** [https://crisisproof-q73l.onrender.com](https://crisisproof-q73l.onrender.com)
+> Built with **Google Gemini 2.5 Flash**, **NetworkX**, **FastAPI**, **React + TypeScript**, **Google Maps**, and **Docker**.
 
 [![Tests](https://img.shields.io/badge/tests-92%20passing-0F1E3C?style=flat-square)](#automated-testing-92-tests)
 [![Backend](https://img.shields.io/badge/backend-FastAPI%20%2B%20NetworkX-0F1E3C?style=flat-square)](#system-architecture)
