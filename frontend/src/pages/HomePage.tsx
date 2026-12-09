@@ -4,7 +4,7 @@ import type { IncidentDetailResponse } from '../types';
 import type { NavPageId } from './OverviewPage';
 
 interface HomePageProps {
-  detail: IncidentDetailResponse;
+  detail: IncidentDetailResponse | null;
   onNavigate: (page: NavPageId) => void;
   onStartTour?: () => void;
 }
@@ -132,12 +132,13 @@ export function HomePage({ detail, onNavigate, onStartTour }: HomePageProps) {
     };
   }, [lang]);
 
-  const conflictCount = detail.claims.filter(
-    (c) => c.evidence_state === 'CONFLICTING'
-  ).length;
-  const supportedCount = detail.claims.filter(
-    (c) => c.evidence_state === 'SUPPORTED'
-  ).length;
+  const reportCount = detail?.reports.length ?? 3;
+  const claimCount = detail?.claims.length ?? 4;
+  const conflictCount =
+    detail?.claims.filter((c) => c.evidence_state === 'CONFLICTING').length ?? 1;
+  const supportedCount =
+    detail?.claims.filter((c) => c.evidence_state === 'SUPPORTED').length ?? 1;
+  const regionLabel = detail?.incident.region ?? 'Chennai, Tamil Nadu';
 
   return (
     <div
@@ -147,16 +148,16 @@ export function HomePage({ detail, onNavigate, onStartTour }: HomePageProps) {
       {/* Top Telemetry Announcement Strip (Deep Navy) */}
       <div className="bg-navy text-on-navy px-base py-xs text-center font-mono text-mono-xs tracking-wide">
         <span className="font-semibold">
-          {detail.reports.length} live reports tracked
+          {reportCount} live reports tracked
         </span>
         <span className="mx-sm opacity-60">·</span>
         <span>
-          {detail.claims.length} independent atomic claims ({supportedCount} supported,{' '}
+          {claimCount} independent atomic claims ({supportedCount} supported,{' '}
           {conflictCount} contradicted)
         </span>
         <span className="mx-sm opacity-60 hidden sm:inline">·</span>
         <span className="hidden sm:inline opacity-90">
-          Zero auto-dispatch · {detail.incident.region} · IST
+          Zero auto-dispatch · {regionLabel} · IST
         </span>
       </div>
 

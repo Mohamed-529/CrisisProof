@@ -165,8 +165,8 @@ export default function App() {
     }
   };
 
-  // Editorial Landing Home Page (Full-bleed, no operator sidebar)
-  if (!loading && detail && activePage === 'home') {
+  // Editorial Landing Home Page — renders IMMEDIATELY on load (never flashes Operator Sidebar)
+  if (activePage === 'home') {
     return (
       <MotionConfig reducedMotion="user">
         <a
