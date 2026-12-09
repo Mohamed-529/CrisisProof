@@ -11,6 +11,7 @@ import {
 } from './api';
 import type { NavPageId } from './pages/OverviewPage';
 import { formatIST } from './components/StatusBadge';
+import { ForensicCursor } from './components/ForensicCursor';
 import type {
   IncidentDetailResponse,
   IncidentSummary,
@@ -186,6 +187,7 @@ export default function App() {
   if (!loading && detail && activePage === 'home') {
     return (
       <MotionConfig reducedMotion="user">
+        <ForensicCursor />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-sm focus:bg-navy focus:px-md focus:py-sm focus:text-on-navy focus:font-label focus:text-label-md focus:shadow-lg"
@@ -213,6 +215,7 @@ export default function App() {
   ) {
     return (
       <MotionConfig reducedMotion="user">
+        <ForensicCursor />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-sm focus:bg-navy focus:px-md focus:py-sm focus:text-on-navy focus:font-label focus:text-label-md focus:shadow-lg"
@@ -243,6 +246,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <ForensicCursor />
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-sm focus:bg-navy focus:px-md focus:py-sm focus:text-on-navy focus:font-label focus:text-label-md"
