@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import {
   fetchIncidentDetail,
@@ -12,39 +12,20 @@ import {
 import type { NavPageId } from './pages/OverviewPage';
 import { formatIST } from './components/StatusBadge';
 import { GuidedTour } from './components/GuidedTour';
+import { HomePage } from './pages/HomePage';
+import { CitizenPortalPage } from './pages/CitizenPortalPage';
+import { OverviewPage } from './pages/OverviewPage';
+import { LiveMapPage } from './pages/LiveMapPage';
+import { TriageInboxPage } from './pages/TriageInboxPage';
+import { WorkspacePage } from './pages/WorkspacePage';
+import { EvidenceGraphPage } from './pages/EvidenceGraphPage';
+import { InspectorPage } from './pages/InspectorPage';
+import { DecisionReviewPage } from './pages/DecisionReviewPage';
 import type {
   IncidentDetailResponse,
   IncidentSummary,
   ReportRecord,
 } from './types';
-
-const HomePage = lazy(() =>
-  import('./pages/HomePage').then((m) => ({ default: m.HomePage }))
-);
-const CitizenPortalPage = lazy(() =>
-  import('./pages/CitizenPortalPage').then((m) => ({ default: m.CitizenPortalPage }))
-);
-const OverviewPage = lazy(() =>
-  import('./pages/OverviewPage').then((m) => ({ default: m.OverviewPage }))
-);
-const LiveMapPage = lazy(() =>
-  import('./pages/LiveMapPage').then((m) => ({ default: m.LiveMapPage }))
-);
-const TriageInboxPage = lazy(() =>
-  import('./pages/TriageInboxPage').then((m) => ({ default: m.TriageInboxPage }))
-);
-const WorkspacePage = lazy(() =>
-  import('./pages/WorkspacePage').then((m) => ({ default: m.WorkspacePage }))
-);
-const EvidenceGraphPage = lazy(() =>
-  import('./pages/EvidenceGraphPage').then((m) => ({ default: m.EvidenceGraphPage }))
-);
-const InspectorPage = lazy(() =>
-  import('./pages/InspectorPage').then((m) => ({ default: m.InspectorPage }))
-);
-const DecisionReviewPage = lazy(() =>
-  import('./pages/DecisionReviewPage').then((m) => ({ default: m.DecisionReviewPage }))
-);
 
 const OPERATOR_NAV: Array<{ id: NavPageId; label: string; icon: string }> = [
   { id: 'overview', label: 'Overview', icon: 'dashboard' },
@@ -194,19 +175,11 @@ export default function App() {
         >
           Skip to main content
         </a>
-        <Suspense
-          fallback={
-            <div className="p-xl text-center font-mono text-mono-sm text-muted">
-              LOADING CRISISPROOF…
-            </div>
-          }
-        >
-          <HomePage
-            detail={detail}
-            onNavigate={setActivePage}
-            onStartTour={() => setTourOpen(true)}
-          />
-        </Suspense>
+        <HomePage
+          detail={detail}
+          onNavigate={setActivePage}
+          onStartTour={() => setTourOpen(true)}
+        />
         <GuidedTour
           open={tourOpen}
           onClose={() => setTourOpen(false)}
@@ -230,25 +203,17 @@ export default function App() {
         >
           Skip to main content
         </a>
-        <Suspense
-          fallback={
-            <div className="p-xl text-center font-mono text-mono-sm text-muted">
-              LOADING CITIZEN PORTAL…
-            </div>
+        <CitizenPortalPage
+          detail={detail}
+          activeSubPage={activePage === 'citizen-report' ? 'report' : 'confirm'}
+          lastSubmittedReport={lastSubmittedReport}
+          onSubPageChange={(sub) =>
+            setActivePage(sub === 'report' ? 'citizen-report' : 'citizen-confirm')
           }
-        >
-          <CitizenPortalPage
-            detail={detail}
-            activeSubPage={activePage === 'citizen-report' ? 'report' : 'confirm'}
-            lastSubmittedReport={lastSubmittedReport}
-            onSubPageChange={(sub) =>
-              setActivePage(sub === 'report' ? 'citizen-report' : 'citizen-confirm')
-            }
-            onSubmitReport={handleSubmitReport}
-            onOpenOperatorWorkspace={() => setActivePage('workspace')}
-            onStartTour={() => setTourOpen(true)}
-          />
-        </Suspense>
+          onSubmitReport={handleSubmitReport}
+          onOpenOperatorWorkspace={() => setActivePage('workspace')}
+          onStartTour={() => setTourOpen(true)}
+        />
         <GuidedTour
           open={tourOpen}
           onClose={() => setTourOpen(false)}
@@ -422,18 +387,11 @@ export default function App() {
           )}
 
           <div id="main-content" className="flex-1 flex flex-col min-w-0">
-            <Suspense
-              fallback={
-                <div className="p-xl text-center font-mono text-mono-sm text-muted">
-                  LOADING WORKSPACE VIEW…
-                </div>
-              }
-            >
-              {loading || !detail ? (
-                <div className="p-xl text-center font-mono text-mono-sm text-muted">
-                  LOADING CRISISPROOF EOC COMMAND…
-                </div>
-              ) : activePage === 'overview' ? (
+            {loading || !detail ? (
+              <div className="p-xl text-center font-mono text-mono-sm text-muted">
+                Connecting to CrisisProof backend…
+              </div>
+            ) : activePage === 'overview' ? (
                 <OverviewPage
                   incidents={incidents}
                   detail={detail}
@@ -477,7 +435,6 @@ export default function App() {
                   onApproveDecision={handleApproveDecision}
                 />
               )}
-            </Suspense>
           </div>
         </div>
       </div>

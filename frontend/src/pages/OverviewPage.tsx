@@ -25,19 +25,7 @@ interface OverviewPageProps {
 }
 
 function CountUp({ value }: { value: number }) {
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    let raf = 0;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const p = Math.min(1, (now - start) / 600);
-      setN(Math.round(value * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [value]);
-  return <>{String(n).padStart(2, '0')}</>;
+  return <>{String(value).padStart(2, '0')}</>;
 }
 
 export function OverviewPage({
