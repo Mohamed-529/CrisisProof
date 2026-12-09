@@ -249,10 +249,10 @@ export function DecisionReviewPage({
           </article>
         </section>
 
-        {/* Right Column (4 cols): Ice Blue Human Action Console */}
+        {/* Right Column (4 cols): Primary Focal Box — Human Action Console */}
         <aside
           aria-label="Human action console"
-          className="lg:col-span-4 bg-surface-ice border border-navy rounded-md p-base flex flex-col gap-md"
+          className="lg:col-span-4 bg-surface-ice border-2 border-navy rounded-md p-base flex flex-col gap-md"
         >
           <form onSubmit={handleApprove} className="flex flex-col gap-md">
             <header className="pb-xs border-b border-ink/15">

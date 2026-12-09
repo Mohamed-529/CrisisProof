@@ -141,10 +141,10 @@ export function WorkspacePage({
         </article>
       </section>
 
-      {/* RIGHT COLUMN (5 cols): Editorial Claim Evidence Brief */}
+      {/* RIGHT COLUMN (5 cols): Primary Focal Box — Editorial Claim Evidence Brief */}
       <section
         aria-label="Claim evidence brief"
-        className="lg:col-span-5 bg-surface border border-ink/15 rounded-md p-base flex flex-col gap-md"
+        className="lg:col-span-5 bg-surface border-2 border-navy rounded-md p-base flex flex-col gap-md"
       >
         {activeClaim ? (
           <>

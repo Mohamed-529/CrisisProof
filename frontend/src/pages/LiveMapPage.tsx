@@ -128,12 +128,8 @@ export function LiveMapPage({
             exit={{ opacity: 0, x: 40 }}
             transition={{ type: 'spring', stiffness: 320, damping: 30 }}
             aria-label="Selected marker details"
-            className="relative lg:absolute lg:top-20 lg:right-base z-20 m-base lg:m-0 w-auto lg:w-96 bg-surface border border-navy rounded-md p-base flex flex-col gap-md"
+            className="relative lg:absolute lg:top-20 lg:right-base z-20 m-base lg:m-0 w-auto lg:w-96 bg-surface border-2 border-navy rounded-md p-base flex flex-col gap-md"
           >
-            <span className="pointer-events-none absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-navy rounded-tl-sm" aria-hidden="true" />
-            <span className="pointer-events-none absolute top-0 right-0 w-2 h-2 border-t-2 border-r-2 border-navy rounded-tr-sm" aria-hidden="true" />
-            <span className="pointer-events-none absolute bottom-0 left-0 w-2 h-2 border-b-2 border-l-2 border-navy rounded-bl-sm" aria-hidden="true" />
-            <span className="pointer-events-none absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-navy rounded-br-sm" aria-hidden="true" />
 
             <header className="flex items-start justify-between gap-sm pb-sm border-b border-ink/15">
               <div>

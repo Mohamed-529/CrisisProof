@@ -506,15 +506,11 @@ export function CitizenPortalPage({
 
         {/* Centered Forensic Confirmation Stage */}
         <main className="flex-1 max-w-5xl w-full mx-auto px-base lg:px-lg py-lg flex flex-col gap-lg">
-          {/* Top Receipt Banner: Ice Blue Section Panel + Crisp Amber Status Badge + Deep Navy Corner Brackets */}
+          {/* Top Receipt Banner: Primary Focal Card with Full Deep Navy Border */}
           <section
             aria-label="Submission confirmation"
-            className="relative bg-surface-ice border border-ink/15 rounded-md p-lg flex flex-col gap-base"
+            className="bg-surface-ice border-2 border-navy rounded-md p-lg flex flex-col gap-base"
           >
-            <span className="pointer-events-none absolute top-0 left-0 w-2.5 h-2.5 border-t-2 border-l-2 border-navy rounded-tl-sm" aria-hidden="true" />
-            <span className="pointer-events-none absolute top-0 right-0 w-2.5 h-2.5 border-t-2 border-r-2 border-navy rounded-tr-sm" aria-hidden="true" />
-            <span className="pointer-events-none absolute bottom-0 left-0 w-2.5 h-2.5 border-b-2 border-l-2 border-navy rounded-bl-sm" aria-hidden="true" />
-            <span className="pointer-events-none absolute bottom-0 right-0 w-2.5 h-2.5 border-b-2 border-r-2 border-navy rounded-br-sm" aria-hidden="true" />
 
             <div className="flex flex-wrap items-start justify-between gap-md pb-base border-b border-ink/15">
               <div className="flex flex-col gap-sm">
@@ -625,10 +621,6 @@ export function CitizenPortalPage({
                       alt="Preserved photograph"
                       className="w-full h-40 object-cover"
                     />
-                    <span className="pointer-events-none absolute top-xs left-xs w-2.5 h-2.5 border-t-2 border-l-2 border-surface" aria-hidden="true" />
-                    <span className="pointer-events-none absolute top-xs right-xs w-2.5 h-2.5 border-t-2 border-r-2 border-surface" aria-hidden="true" />
-                    <span className="pointer-events-none absolute bottom-xs left-xs w-2.5 h-2.5 border-b-2 border-l-2 border-surface" aria-hidden="true" />
-                    <span className="pointer-events-none absolute bottom-xs right-xs w-2.5 h-2.5 border-b-2 border-r-2 border-surface" aria-hidden="true" />
                   </div>
                 </article>
               )}
@@ -684,11 +676,7 @@ export function CitizenPortalPage({
             </div>
 
             {/* RIGHT (5 cols): Extracted Atomic Claims */}
-            <div className="lg:col-span-5 bg-surface-ice border border-ink/15 rounded-md p-base flex flex-col gap-base relative">
-              <span className="pointer-events-none absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-navy rounded-tl-sm" aria-hidden="true" />
-              <span className="pointer-events-none absolute top-0 right-0 w-2 h-2 border-t-2 border-r-2 border-navy rounded-tr-sm" aria-hidden="true" />
-              <span className="pointer-events-none absolute bottom-0 left-0 w-2 h-2 border-b-2 border-l-2 border-navy rounded-bl-sm" aria-hidden="true" />
-              <span className="pointer-events-none absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-navy rounded-br-sm" aria-hidden="true" />
+            <div className="lg:col-span-5 bg-surface-ice border border-ink/15 rounded-md p-base flex flex-col gap-base">
 
               <header className="flex items-center justify-between gap-sm pb-sm border-b border-ink/15">
                 <div>
@@ -877,11 +865,7 @@ export function CitizenPortalPage({
           {/* LEFT COLUMN (7 cols): ALL 3 Multimodal Input Cards Stacked Vertically */}
           <div className="lg:col-span-7 flex flex-col gap-base">
             {/* Panel 1: Voice Note */}
-            <article className="relative bg-surface-ice border border-ink/15 rounded-md p-base flex flex-col gap-md">
-              <span className="pointer-events-none absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-navy rounded-tl-sm" aria-hidden="true" />
-              <span className="pointer-events-none absolute top-0 right-0 w-2 h-2 border-t-2 border-r-2 border-navy rounded-tr-sm" aria-hidden="true" />
-              <span className="pointer-events-none absolute bottom-0 left-0 w-2 h-2 border-b-2 border-l-2 border-navy rounded-bl-sm" aria-hidden="true" />
-              <span className="pointer-events-none absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-navy rounded-br-sm" aria-hidden="true" />
+            <article className="bg-surface-ice border border-ink/15 rounded-md p-base flex flex-col gap-md">
 
               <header className="flex items-center justify-between gap-sm pb-sm border-b border-ink/15">
                 <div className="flex items-center gap-sm">
@@ -999,11 +983,7 @@ export function CitizenPortalPage({
             </article>
 
             {/* Panel 2: Photo Evidence (JPEG / PNG / WEBP) */}
-            <article className="relative bg-surface-ice border border-ink/15 rounded-md p-base flex flex-col gap-md">
-              <span className="pointer-events-none absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-navy rounded-tl-sm" aria-hidden="true" />
-              <span className="pointer-events-none absolute top-0 right-0 w-2 h-2 border-t-2 border-r-2 border-navy rounded-tr-sm" aria-hidden="true" />
-              <span className="pointer-events-none absolute bottom-0 left-0 w-2 h-2 border-b-2 border-l-2 border-navy rounded-bl-sm" aria-hidden="true" />
-              <span className="pointer-events-none absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-navy rounded-br-sm" aria-hidden="true" />
+            <article className="bg-surface-ice border border-ink/15 rounded-md p-base flex flex-col gap-md">
 
               <header className="flex items-center justify-between gap-sm pb-sm border-b border-ink/15">
                 <div className="flex items-center gap-sm">
@@ -1038,10 +1018,6 @@ export function CitizenPortalPage({
                   ) : (
                     <span className="font-mono text-mono-xs text-surface-ice">NO PHOTO ATTACHED</span>
                   )}
-                  <span className="pointer-events-none absolute top-sm left-sm w-3 h-3 border-t-2 border-l-2 border-surface" aria-hidden="true" />
-                  <span className="pointer-events-none absolute top-sm right-sm w-3 h-3 border-t-2 border-r-2 border-surface" aria-hidden="true" />
-                  <span className="pointer-events-none absolute bottom-sm left-sm w-3 h-3 border-b-2 border-l-2 border-surface" aria-hidden="true" />
-                  <span className="pointer-events-none absolute bottom-sm right-sm w-3 h-3 border-b-2 border-r-2 border-surface" aria-hidden="true" />
                   {exifScanKey > 0 && (
                     <div key={exifScanKey} className="pointer-events-none absolute inset-0">
                       <div className="h-0.5 w-full bg-primary animate-exif-scan" />
@@ -1146,13 +1122,9 @@ export function CitizenPortalPage({
             </article>
           </div>
 
-          {/* RIGHT COLUMN (5 cols): Location & GPS Provenance + 2.5D Isometric Map + Submit CTA */}
+          {/* RIGHT COLUMN (5 cols): Primary Focal Card — Location, Google Maps & Submit CTA */}
           <aside className="lg:col-span-5 flex flex-col gap-base">
-            <article className="relative bg-surface-ice border border-ink/15 rounded-md p-base flex flex-col gap-md">
-              <span className="pointer-events-none absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-navy rounded-tl-sm" aria-hidden="true" />
-              <span className="pointer-events-none absolute top-0 right-0 w-2 h-2 border-t-2 border-r-2 border-navy rounded-tr-sm" aria-hidden="true" />
-              <span className="pointer-events-none absolute bottom-0 left-0 w-2 h-2 border-b-2 border-l-2 border-navy rounded-bl-sm" aria-hidden="true" />
-              <span className="pointer-events-none absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-navy rounded-br-sm" aria-hidden="true" />
+            <article className="bg-surface-ice border-2 border-navy rounded-md p-base flex flex-col gap-md">
 
               <header className="flex items-center justify-between gap-sm pb-sm border-b border-ink/15">
                 <div className="flex items-center gap-sm">

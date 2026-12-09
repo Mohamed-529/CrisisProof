@@ -286,10 +286,10 @@ export function TriageInboxPage({
           </div>
         </section>
 
-        {/* Exact Stitch Right-Side Ice Blue Original Report Preview Pane */}
+        {/* Right-Side Primary Focal Pane: Original Report Preview */}
         <aside
           aria-label="Original report preview"
-          className="lg:col-span-4 bg-surface-ice border border-ink/15 rounded-md p-base flex flex-col gap-md"
+          className="lg:col-span-4 bg-surface-ice border-2 border-navy rounded-md p-base flex flex-col gap-md"
         >
           <header className="flex items-center justify-between gap-sm pb-sm border-b border-ink/15">
             <div>
@@ -314,10 +314,6 @@ export function TriageInboxPage({
                     alt={`Evidence thumbnail for ${selectedReport.id}`}
                     className="w-full h-36 object-cover"
                   />
-                  <span className="pointer-events-none absolute top-xs left-xs w-2.5 h-2.5 border-t-2 border-l-2 border-surface" aria-hidden="true" />
-                  <span className="pointer-events-none absolute top-xs right-xs w-2.5 h-2.5 border-t-2 border-r-2 border-surface" aria-hidden="true" />
-                  <span className="pointer-events-none absolute bottom-xs left-xs w-2.5 h-2.5 border-b-2 border-l-2 border-surface" aria-hidden="true" />
-                  <span className="pointer-events-none absolute bottom-xs right-xs w-2.5 h-2.5 border-b-2 border-r-2 border-surface" aria-hidden="true" />
                 </div>
               )}
 

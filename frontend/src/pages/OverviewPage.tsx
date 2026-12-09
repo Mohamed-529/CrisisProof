@@ -212,13 +212,9 @@ export function OverviewPage({
         </button>
       </section>
 
-      {/* Exact Stitch Center Split-Grid: 7 cols Ice Blue 2.5D Map | 5 cols White Claim Breakdown */}
+      {/* Center Split-Grid: 7 cols Primary Live Map (Full Navy Border) | 5 cols Claim Breakdown */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
-        <article className="lg:col-span-7 relative bg-surface-ice border border-ink/15 rounded-md p-base flex flex-col gap-md">
-          <span className="pointer-events-none absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-navy rounded-tl-sm" aria-hidden="true" />
-          <span className="pointer-events-none absolute top-0 right-0 w-2 h-2 border-t-2 border-r-2 border-navy rounded-tr-sm" aria-hidden="true" />
-          <span className="pointer-events-none absolute bottom-0 left-0 w-2 h-2 border-b-2 border-l-2 border-navy rounded-bl-sm" aria-hidden="true" />
-          <span className="pointer-events-none absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-navy rounded-br-sm" aria-hidden="true" />
+        <article className="lg:col-span-7 bg-surface-ice border-2 border-navy rounded-md p-base flex flex-col gap-md">
 
           <header className="flex items-center justify-between gap-sm">
             <div>

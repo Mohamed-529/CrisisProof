@@ -152,17 +152,13 @@ export function InspectorPage({ detail, initialReportId = null }: InspectorPageP
               </header>
 
               {report.media_url && report.modality === 'photo' && (
-                <div className="relative rounded-sm overflow-hidden border border-ink/15 bg-navy h-56 flex items-center justify-center">
+                <div className="relative rounded-sm overflow-hidden border-2 border-navy bg-navy h-56 flex items-center justify-center">
                   <img
                     src={report.media_url}
                     alt={`Original photograph from ${report.id}`}
                     style={{ transform: `scale(${loupeZoom})` }}
                     className="w-full h-full object-contain transition-transform duration-150"
                   />
-                  <span className="pointer-events-none absolute top-sm left-sm w-3 h-3 border-t-2 border-l-2 border-surface" aria-hidden="true" />
-                  <span className="pointer-events-none absolute top-sm right-sm w-3 h-3 border-t-2 border-r-2 border-surface" aria-hidden="true" />
-                  <span className="pointer-events-none absolute bottom-sm left-sm w-3 h-3 border-b-2 border-l-2 border-surface" aria-hidden="true" />
-                  <span className="pointer-events-none absolute bottom-sm right-sm w-3 h-3 border-b-2 border-r-2 border-surface" aria-hidden="true" />
                   <div
                     key={`scan-${report.id}`}
                     className="pointer-events-none absolute inset-0"
