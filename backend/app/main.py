@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import re
 import time
 import uuid
 from collections import defaultdict, deque
@@ -50,6 +49,7 @@ from .security import (
     validate_upload_bytes,
 )
 from .storage import EvidenceStorage
+from .validators import validate_report_submission
 from .verification_engine import (
     build_exif_deterministic_check,
     extract_exif_metadata,
@@ -188,41 +188,6 @@ async def security_headers_and_rate_limit(request: Request, call_next):
 
 db.ensure_dirs()
 app.mount("/uploads", StaticFiles(directory=str(db.UPLOAD_DIR)), name="uploads")
-
-
-def _is_meaningless_gibberish(text: str) -> bool:
-    """Reject keyboard-mash gibberish (e.g., 'hjewnuwebfyhwb') while preserving valid English/Tamil/Hindi/Tanglish."""
-    s = (text or "").strip()
-    if not s:
-        return True
-    # Preserve non-ASCII scripts (Tamil, Hindi, Unicode) as long as they have >= 2 characters
-    if any(ord(ch) > 127 for ch in s):
-        return len(s) < 2
-    # Pure punctuation / symbols or repeated single character (e.g. "aaaaaa")
-    letters = [c.lower() for c in s if c.isalpha()]
-    if len(letters) < 3 or len(set(letters)) <= 1:
-        return True
-    tokens = [t for t in re.split(r"\s+", s) if t]
-    # Single-word ASCII input: reject if it looks like random consonant-mash (5+ consonants in a row or very low vowel ratio)
-    if len(tokens) == 1:
-        word = re.sub(r"[^a-zA-Z]", "", tokens[0]).lower()
-        if len(word) >= 6:
-            vowels = sum(1 for c in word if c in "aeiou")
-            if vowels / len(word) < 0.22 or re.search(r"[bcdfghjklmnpqrstvwxyz]{5,}", word):
-                return True
-    # Multi-word ASCII: reject if majority of words are long consonant-mash tokens
-    alpha_words = [re.sub(r"[^a-zA-Z]", "", t).lower() for t in tokens]
-    alpha_words = [w for w in alpha_words if len(w) >= 6]
-    if alpha_words:
-        mash_count = sum(
-            1
-            for w in alpha_words
-            if (sum(1 for c in w if c in "aeiou") / len(w) < 0.16)
-            or bool(re.search(r"[bcdfghjklmnpqrstvwxyz]{6,}", w))
-        )
-        if mash_count == len(alpha_words) and len(tokens) <= 2:
-            return True
-    return False
 
 
 def _hydrate_incident(incident_id: str) -> IncidentDetailResponse:
@@ -498,27 +463,7 @@ async def submit_report(
     cleaned_text = (raw_text or "").strip()
     cleaned_location = (location_hint or "").strip() or None
     has_upload = file is not None and bool(file.filename)
-
-    if not cleaned_text and not has_upload:
-        raise HTTPException(
-            status_code=422,
-            detail="Report must include non-empty text or an attached photo/audio file.",
-        )
-    if len(cleaned_text) > 10_000:
-        raise HTTPException(
-            status_code=422,
-            detail="Report text exceeds maximum length of 10,000 characters.",
-        )
-    if not has_upload and _is_meaningless_gibberish(cleaned_text):
-        raise HTTPException(
-            status_code=422,
-            detail="Please enter a meaningful description of the emergency (e.g., location and what happened) or attach a photo/voice note.",
-        )
-
-    if latitude is not None and not (-90.0 <= latitude <= 90.0):
-        raise HTTPException(status_code=422, detail="Latitude must be between -90 and 90")
-    if longitude is not None and not (-180.0 <= longitude <= 180.0):
-        raise HTTPException(status_code=422, detail="Longitude must be between -180 and 180")
+    validate_report_submission(cleaned_text, has_upload, latitude, longitude)
 
     verify_start = time.perf_counter()
     if file is not None and file.filename:

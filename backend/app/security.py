@@ -7,9 +7,8 @@ import json
 import os
 import time
 import uuid
-from collections import defaultdict
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Set
+from typing import List, Optional
 
 from fastapi import Depends, HTTPException, Request
 
