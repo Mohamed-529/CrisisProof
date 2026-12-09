@@ -12,6 +12,7 @@ import {
 import type { NavPageId } from './pages/OverviewPage';
 import { formatIST } from './components/StatusBadge';
 import { ForensicCursor } from './components/ForensicCursor';
+import { GuidedTour } from './components/GuidedTour';
 import type {
   IncidentDetailResponse,
   IncidentSummary,
@@ -67,6 +68,7 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [tourOpen, setTourOpen] = useState(false);
 
   const loadAll = useCallback(async (preferredId?: string) => {
     setLoading(true);
@@ -201,8 +203,17 @@ export default function App() {
             </div>
           }
         >
-          <HomePage detail={detail} onNavigate={setActivePage} />
+          <HomePage
+            detail={detail}
+            onNavigate={setActivePage}
+            onStartTour={() => setTourOpen(true)}
+          />
         </Suspense>
+        <GuidedTour
+          open={tourOpen}
+          onClose={() => setTourOpen(false)}
+          onNavigate={setActivePage}
+        />
       </MotionConfig>
     );
   }
@@ -238,8 +249,14 @@ export default function App() {
             }
             onSubmitReport={handleSubmitReport}
             onOpenOperatorWorkspace={() => setActivePage('workspace')}
+            onStartTour={() => setTourOpen(true)}
           />
         </Suspense>
+        <GuidedTour
+          open={tourOpen}
+          onClose={() => setTourOpen(false)}
+          onNavigate={setActivePage}
+        />
       </MotionConfig>
     );
   }
@@ -358,6 +375,16 @@ export default function App() {
             </div>
 
             <div className="flex flex-wrap items-center gap-sm">
+              <button
+                type="button"
+                onClick={() => setTourOpen(true)}
+                className="inline-flex items-center gap-xs px-md py-xs bg-canvas text-ink border border-ink/20 hover:border-navy rounded-sm font-label text-label-md font-medium"
+              >
+                <span className="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">
+                  help
+                </span>
+                <span>How to Use</span>
+              </button>
               {detail && (
                 <span className="hidden sm:inline font-mono text-mono-xs text-muted tabular-nums">
                   {detail.reports.length} REPORTS · {detail.claims.length} CLAIMS ·{' '}
@@ -457,6 +484,11 @@ export default function App() {
           </div>
         </div>
       </div>
+      <GuidedTour
+        open={tourOpen}
+        onClose={() => setTourOpen(false)}
+        onNavigate={setActivePage}
+      />
     </MotionConfig>
   );
 }

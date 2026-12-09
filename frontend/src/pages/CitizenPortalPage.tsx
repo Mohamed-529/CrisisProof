@@ -11,6 +11,7 @@ interface CitizenPortalPageProps {
   onSubPageChange: (sub: 'report' | 'confirm') => void;
   onSubmitReport: (params: SubmitReportParams) => Promise<ReportRecord | null>;
   onOpenOperatorWorkspace: () => void;
+  onStartTour?: () => void;
 }
 
 const LANGUAGES = [
@@ -210,6 +211,7 @@ export function CitizenPortalPage({
   onSubPageChange,
   onSubmitReport,
   onOpenOperatorWorkspace,
+  onStartTour,
 }: CitizenPortalPageProps) {
   const [language, setLanguage] = useState<LangId>('en');
   const [selectedMapReportId, setSelectedMapReportId] = useState<string | null>(
@@ -802,6 +804,18 @@ export function CitizenPortalPage({
               })}
             </nav>
 
+            {onStartTour && (
+              <button
+                type="button"
+                onClick={onStartTour}
+                className="inline-flex items-center gap-xs px-md py-xs bg-surface text-ink hover:bg-canvas border border-ink/15 rounded-sm font-label text-label-md font-medium"
+              >
+                <span className="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">
+                  help
+                </span>
+                <span>How to Use</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={onOpenOperatorWorkspace}

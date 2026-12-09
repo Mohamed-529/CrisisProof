@@ -6,6 +6,7 @@ import type { NavPageId } from './OverviewPage';
 interface HomePageProps {
   detail: IncidentDetailResponse;
   onNavigate: (page: NavPageId) => void;
+  onStartTour?: () => void;
 }
 
 type HomeLang = 'en' | 'ta' | 'ta/en' | 'hi';
@@ -120,7 +121,7 @@ const LANG_OPTIONS: Array<{ id: HomeLang; label: string }> = [
   { id: 'hi', label: 'हिन्दी' },
 ];
 
-export function HomePage({ detail, onNavigate }: HomePageProps) {
+export function HomePage({ detail, onNavigate, onStartTour }: HomePageProps) {
   const [lang, setLang] = useState<HomeLang>('en');
   const t = HOME_COPY[lang];
 
@@ -220,6 +221,18 @@ export function HomePage({ detail, onNavigate }: HomePageProps) {
           </nav>
 
           <div className="flex items-center gap-sm">
+            {onStartTour && (
+              <button
+                type="button"
+                onClick={onStartTour}
+                className="inline-flex items-center gap-xs px-md py-sm bg-canvas text-ink border border-ink/20 hover:border-navy rounded-sm font-label text-label-md font-medium transition-colors"
+              >
+                <span className="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">
+                  help
+                </span>
+                <span>How to Use</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={() => onNavigate('citizen-report')}
